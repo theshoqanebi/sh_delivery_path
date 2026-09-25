@@ -1,0 +1,23 @@
+name: sh_delivery_path
+description: A Flutter widget that renders a vertical delivery route of pending, current, and completed stops joined by a connecting line.
+version: 0.1.0
+repository: https://github.com/theshoqanebi/sh_delivery_path
+topics:
+  - widget
+  - delivery
+  - timeline
+  - stepper
+
+environment:
+  sdk: ^3.13.2
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  hugeicons: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
