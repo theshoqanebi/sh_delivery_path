@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:sh_delivery_path/sh_delivery_path.dart';
+import 'package:sh_delivery_path/src/connector.dart';
 
 Widget _wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
 
@@ -106,7 +107,9 @@ void main() {
     const primary = Color(0xFF123456);
     await tester.pumpWidget(
       MaterialApp(
-        theme: ThemeData(colorScheme: const ColorScheme.light(primary: primary)),
+        theme: ThemeData(
+          colorScheme: const ColorScheme.light(primary: primary),
+        ),
         home: const Scaffold(body: DeliveryPath(locations: locations)),
       ),
     );
@@ -188,6 +191,80 @@ void main() {
     final icon = tester.widget<HugeIcon>(find.byType(HugeIcon).first);
     expect(icon.color, Colors.black);
     expect(icon.size, 16);
+  });
+
+  testWidgets('connector stays unbroken when a long description is open', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        DeliveryPath(
+          locations: [
+            Location(
+              name: 'A',
+              description: 'long text ' * 60,
+              state: LocationState.completed,
+            ),
+            const Location(name: 'B', state: LocationState.pending),
+          ],
+        ),
+      ),
+    );
+    final marker = find.byType(HugeIcon).first;
+    final markerTop = tester.getTopLeft(marker);
+
+    await tester.tap(find.text('A'));
+    await tester.pumpAndSettle();
+
+    expect(tester.getTopLeft(marker), markerTop);
+
+    // Each row has one segment above its marker and one below it.
+    final connectors = find.byType(Connector);
+    expect(connectors, findsNWidgets(4));
+    expect(
+      tester.getRect(connectors.at(1)).bottom,
+      tester.getRect(connectors.at(2)).top,
+    );
+    expect(tester.getSize(connectors.at(1)).height, greaterThan(16));
+  });
+
+  testWidgets('default icon color contrasts with the marker', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        const DeliveryPath(
+          locations: [
+            Location(name: 'A', state: LocationState.completed),
+            Location(name: 'B', state: LocationState.pending),
+          ],
+          completedColor: Colors.yellow,
+          pendingColor: Colors.indigo,
+        ),
+      ),
+    );
+
+    final icons = tester.widgetList<HugeIcon>(find.byType(HugeIcon)).toList();
+    expect(icons[0].color, Colors.black);
+    expect(icons[1].color, Colors.white);
+  });
+
+  testWidgets('exposes the expanded state to screen readers', (tester) async {
+    await tester.pumpWidget(_wrap(const DeliveryPath(locations: locations)));
+
+    expect(
+      tester.getSemantics(find.text('A')),
+      isSemantics(isButton: true, hasExpandedState: true, isExpanded: false),
+    );
+
+    await tester.tap(find.text('A'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.text('A')),
+      isSemantics(hasExpandedState: true, isExpanded: true),
+    );
+    expect(
+      tester.getSemantics(find.text('B')),
+      isSemantics(isButton: false, hasExpandedState: false),
+    );
   });
 
   testWidgets('renders nothing for an empty list', (tester) async {

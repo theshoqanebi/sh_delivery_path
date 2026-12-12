@@ -18,4 +18,5 @@ library;
 export 'src/delivery_path.dart';
 export 'src/location.dart';
 export 'src/location_state.dart';
+export 'src/location_state_style.dart' show LocationStateStyle;
 export 'src/location_widget.dart';
