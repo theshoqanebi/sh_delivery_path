@@ -13,11 +13,15 @@ jobs:
     # The golden images were made on Windows with this Flutter version.
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: 3.50.3
-          cache: true
+      # Otherwise the files Flutter generates count as modified when publishing.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v6
+      # flutter-action fails to install on the Windows runner, so use git.
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.3 -c core.longpaths=true https://github.com/flutter/flutter.git "$env:RUNNER_TEMP/flutter"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "$env:RUNNER_TEMP/flutter/bin" >> $env:GITHUB_PATH
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
@@ -40,7 +44,7 @@ jobs:
             resolve: flutter pub downgrade
     name: ${{ matrix.name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ matrix.flutter }}
