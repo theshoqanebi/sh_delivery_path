@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   hugeicons: ^4.5.0
-  material_ui: ^1.9.0
+  material_ui: ^1.13.0
   sh_delivery_path:
     path: ../
 
@@ -21,3 +21,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Alexandria
+      fonts:
+        - asset: fonts/Alexandria.ttf
