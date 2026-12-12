@@ -127,6 +127,13 @@ void main() {
     });
   });
 
+  testWidgets('stops do not highlight under the mouse', (tester) async {
+    await tester.pumpWidget(_wrap(const DeliveryPath(locations: [a])));
+
+    final ink = tester.widget<InkWell>(find.byType(InkWell));
+    expect(ink.hoverColor, Colors.transparent);
+  });
+
   group('expansion', () {
     testWidgets('Location.initiallyExpanded opens the stop', (tester) async {
       await tester.pumpWidget(

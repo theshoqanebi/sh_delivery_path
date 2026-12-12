@@ -189,7 +189,7 @@ class _LocationWidgetState extends State<LocationWidget>
             onTap: tappable ? _handleTap : null,
             splashColor: theme.onSurface.withValues(alpha: 0.1),
             highlightColor: theme.onSurface.withValues(alpha: 0.05),
-            hoverColor: theme.onSurface.withValues(alpha: 0.05),
+            hoverColor: Colors.transparent,
             focusColor: theme.onSurface.withValues(alpha: 0.1),
             child: _isVertical
                 ? _buildVertical(theme)
