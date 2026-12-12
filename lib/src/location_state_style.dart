@@ -1,4 +1,5 @@
 /// @docImport 'delivery_path.dart';
+/// @docImport 'location.dart';
 library;
 
 import 'package:flutter/widgets.dart';
@@ -15,10 +16,11 @@ class LocationStateStyle {
     this.color,
     this.textStyle,
     this.icon,
+    this.markerRadius,
     this.label,
     this.dashed = false,
     this.glow = false,
-  });
+  }) : assert(markerRadius == null || markerRadius >= 0);
 
   /// The color of the marker and its connector lines.
   final Color? color;
@@ -28,6 +30,12 @@ class LocationStateStyle {
 
   /// The HugeIcons icon inside the marker.
   final List<List<dynamic>>? icon;
+
+  /// The corner radius of the marker, in place of [DeliveryPath.markerShape].
+  ///
+  /// Zero gives a square, and half the marker's size or more gives a circle.
+  /// Overridden per stop by [Location.markerRadius].
+  final double? markerRadius;
 
   /// What screen readers announce for the state, such as "Completed".
   ///

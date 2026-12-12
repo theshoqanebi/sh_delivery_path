@@ -110,6 +110,24 @@ void main() {
     ),
   );
 
+  testWidgets(
+    'marker radius per stop',
+    (tester) => check(
+      tester,
+      'marker_radius',
+      path: DeliveryPath(
+        locations: [
+          for (final radius in [0.0, 6.0, 12.0, 16.0, 99.0])
+            Location(
+              name: '$radius',
+              state: LocationState.completed,
+              markerRadius: radius,
+            ),
+        ],
+      ),
+    ),
+  );
+
   testWidgets('glow', (tester) async {
     // Tests replace blurred shadows with solid ones unless told otherwise.
     debugDisableShadows = false;

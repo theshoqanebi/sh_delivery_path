@@ -25,6 +25,13 @@ class Location {
   /// When set, it overrides the per-state icon configured on `DeliveryPath`.
   final List<List<dynamic>>? icon;
 
+  /// The corner radius of this stop's marker.
+  ///
+  /// Zero gives a square, and half the marker's size or more gives a circle.
+  /// When set, it overrides the per-state radius and the shape configured on
+  /// `DeliveryPath`.
+  final double? markerRadius;
+
   /// Whether the [description] is open when the stop first appears.
   final bool initiallyExpanded;
 
@@ -35,8 +42,9 @@ class Location {
     this.id,
     this.description,
     this.icon,
+    this.markerRadius,
     this.initiallyExpanded = false,
-  });
+  }) : assert(markerRadius == null || markerRadius >= 0);
 
   /// Returns a copy with the given fields replaced.
   ///
@@ -47,6 +55,7 @@ class Location {
     String? description,
     LocationState? state,
     List<List<dynamic>>? icon,
+    double? markerRadius,
     bool? initiallyExpanded,
   }) {
     return Location(
@@ -55,6 +64,7 @@ class Location {
       description: description ?? this.description,
       state: state ?? this.state,
       icon: icon ?? this.icon,
+      markerRadius: markerRadius ?? this.markerRadius,
       initiallyExpanded: initiallyExpanded ?? this.initiallyExpanded,
     );
   }
@@ -67,11 +77,19 @@ class Location {
       other.description == description &&
       other.state == state &&
       other.icon == icon &&
+      other.markerRadius == markerRadius &&
       other.initiallyExpanded == initiallyExpanded;
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, description, state, icon, initiallyExpanded);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    description,
+    state,
+    icon,
+    markerRadius,
+    initiallyExpanded,
+  );
 
   @override
   String toString() => 'Location($name, ${state.name})';

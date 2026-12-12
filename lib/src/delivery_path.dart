@@ -119,6 +119,9 @@ class DeliveryPath extends StatelessWidget {
   final double stopPadding;
 
   /// The outline of every marker.
+  ///
+  /// To round the corners of some markers differently, set
+  /// [LocationStateStyle.markerRadius] or [Location.markerRadius].
   final ShapeBorder markerShape;
 
   /// Whether the route scrolls by itself and builds its stops lazily.
@@ -223,6 +226,7 @@ class DeliveryPath extends StatelessWidget {
     final state = location.state;
     final style = stateStyles[state];
     final (color, textStyle, icon) = _defaultsFor(state, primary);
+    final radius = location.markerRadius ?? style?.markerRadius;
     final onLocationTap = this.onLocationTap;
     final onExpansionChanged = this.onExpansionChanged;
 
@@ -238,7 +242,9 @@ class DeliveryPath extends StatelessWidget {
       iconChild: iconBuilder?.call(context, location),
       iconColor: iconColor,
       iconSize: iconSize,
-      markerShape: markerShape,
+      markerShape: radius == null
+          ? markerShape
+          : RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
       trailing: trailingBuilder?.call(context, location),
       first: index == 0,
       last: index == locations.length - 1,

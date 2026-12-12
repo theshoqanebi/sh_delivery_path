@@ -343,6 +343,34 @@ void main() {
     });
   });
 
+  testWidgets('marker radius: stop, then state, then markerShape', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        DeliveryPath(
+          locations: [
+            a.copyWith(markerRadius: 0),
+            a.copyWith(id: 'a2'),
+            b,
+          ],
+          markerShape: const CircleBorder(),
+          stateStyles: const {
+            LocationState.completed: LocationStateStyle(markerRadius: 6),
+          },
+        ),
+      ),
+    );
+
+    ShapeBorder rounded(double radius) =>
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
+    expect(_stops(tester).map((s) => s.markerShape), [
+      rounded(0),
+      rounded(6),
+      const CircleBorder(),
+    ]);
+  });
+
   group('state label', () {
     testWidgets('is announced in English by default', (tester) async {
       await tester.pumpWidget(_wrap(const DeliveryPath(locations: [a])));
@@ -425,5 +453,6 @@ void main() {
     expect(a.copyWith().hashCode, a.hashCode);
     expect(a.copyWith(state: LocationState.failed), isNot(a));
     expect(a.copyWith(state: LocationState.failed).name, 'A');
+    expect(a.copyWith(markerRadius: 4), isNot(a));
   });
 }
