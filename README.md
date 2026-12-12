@@ -4,6 +4,8 @@ A Flutter widget that renders a vertical delivery route: a list of stops, each
 in a **pending**, **current**, or **completed** state, drawn as colored markers
 joined by a connecting line.
 
+![The example app, tracking a parcel in English, Arabic, and dark theme](screenshots/example.png)
+
 ## Installation
 
 ```yaml
@@ -90,7 +92,12 @@ The widget respects `Directionality`, so wrapping it in
 
 ## Example
 
-A runnable demo lives in [`example/`](example/):
+The app in the first screenshot lives in [`example/`](example/). It tracks a
+parcel from Baghdad to Basra, with a status picker, Arabic, and a dark theme.
+
+![The example app on a desktop, with the map beside the route](screenshots/example_desktop.png)
+
+Run it with:
 
 ```sh
 cd example
