@@ -1,7 +1,15 @@
 name: sh_delivery_path
-description: A Flutter widget that renders a vertical delivery route of pending, current, and completed stops joined by a connecting line.
-version: 0.1.0
+description: A Flutter widget that renders a delivery route, vertical or horizontal, as a line of stops with their progress, details, and icons.
+version: 0.2.0
 repository: https://github.com/theshoqanebi/sh_delivery_path
+issue_tracker: https://github.com/theshoqanebi/sh_delivery_path/issues
+screenshots:
+  - description: The example app, tracking a parcel in English, Arabic, and dark theme.
+    path: screenshots/example.png
+  - description: A delivery route in light and dark themes, and in Arabic.
+    path: screenshots/route.png
+  - description: All seven stop states, and a horizontal route.
+    path: screenshots/states.png
 topics:
   - widget
   - delivery
