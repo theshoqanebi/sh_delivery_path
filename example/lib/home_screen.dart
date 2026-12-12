@@ -100,6 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.all(16),
             currentStyle: const TextStyle(fontWeight: FontWeight.bold),
             stateStyles: const {
+              LocationState.current: LocationStateStyle(glow: true),
               LocationState.pending: LocationStateStyle(dashed: true),
             },
           ),

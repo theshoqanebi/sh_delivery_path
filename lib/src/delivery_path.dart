@@ -252,6 +252,7 @@ class DeliveryPath extends StatelessWidget {
       horizontalExtent: horizontalExtent,
       connectorWidth: connectorWidth,
       dashed: style?.dashed ?? false,
+      glow: style?.glow ?? false,
       markerGap: markerGap,
       stopPadding: stopPadding,
     );

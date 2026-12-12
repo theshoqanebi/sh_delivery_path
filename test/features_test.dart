@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sh_delivery_path/sh_delivery_path.dart';
+import 'package:sh_delivery_path/src/glow.dart';
 
 Widget _wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
 
@@ -297,6 +298,48 @@ void main() {
       expect(stops[0].dashed, isTrue);
       expect(stops[1].color, Colors.brown);
       expect(stops[1].dashed, isFalse);
+    });
+  });
+
+  group('glow', () {
+    const glowing = DeliveryPath(
+      locations: [a, b],
+      stateStyles: {LocationState.completed: LocationStateStyle(glow: true)},
+    );
+
+    testWidgets('is off by default', (tester) async {
+      await tester.pumpWidget(_wrap(const DeliveryPath(locations: [a, b])));
+
+      expect(find.byType(Glow), findsNothing);
+    });
+
+    testWidgets('pulses only around stops in that state', (tester) async {
+      await tester.pumpWidget(_wrap(glowing));
+      final size = tester.getSize(find.byType(LocationWidget).first);
+      await tester.pump(const Duration(seconds: 5));
+
+      expect(find.byType(Glow), findsOneWidget);
+      expect(tester.hasRunningAnimations, isTrue);
+
+      await tester.pumpWidget(_wrap(const DeliveryPath(locations: [a, b])));
+      expect(tester.getSize(find.byType(LocationWidget).first), size);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('holds still with reduced motion', (tester) async {
+      Widget app({required bool still}) => _wrap(
+        MediaQuery(
+          data: MediaQueryData(disableAnimations: still),
+          child: glowing,
+        ),
+      );
+      await tester.pumpWidget(app(still: false));
+      expect(tester.hasRunningAnimations, isTrue);
+
+      await tester.pumpWidget(app(still: true));
+      await tester.pumpAndSettle();
+      expect(find.byType(Glow), findsOneWidget);
+      expect(tester.hasRunningAnimations, isFalse);
     });
   });
 

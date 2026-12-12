@@ -109,4 +109,26 @@ void main() {
       ),
     ),
   );
+
+  testWidgets('glow', (tester) async {
+    // Tests replace blurred shadows with solid ones unless told otherwise.
+    debugDisableShadows = false;
+    try {
+      await check(
+        tester,
+        'glow',
+        path: const MediaQuery(
+          data: MediaQueryData(disableAnimations: true),
+          child: DeliveryPath(
+            locations: stops,
+            stateStyles: {
+              LocationState.current: LocationStateStyle(glow: true),
+            },
+          ),
+        ),
+      );
+    } finally {
+      debugDisableShadows = true;
+    }
+  });
 }

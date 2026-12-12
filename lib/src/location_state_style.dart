@@ -17,6 +17,7 @@ class LocationStateStyle {
     this.icon,
     this.label,
     this.dashed = false,
+    this.glow = false,
   });
 
   /// The color of the marker and its connector lines.
@@ -36,6 +37,16 @@ class LocationStateStyle {
 
   /// Whether the connector lines are dashed.
   final bool dashed;
+
+  /// Whether a soft halo in the marker's color pulses around the marker.
+  ///
+  /// It holds still when the system asks for reduced motion. The halo reaches
+  /// past the marker, so leave some padding around a route that is clipped,
+  /// such as one inside a scroll view.
+  ///
+  /// The pulse never ends, so in widget tests use `pump` instead of
+  /// `pumpAndSettle` while a glowing stop is visible.
+  final bool glow;
 }
 
 /// The built-in screen reader label for [state] in [locale].

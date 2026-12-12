@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart'
     show Colors, InkWell, Material, MaterialType, ThemeData;
 
 import 'connector.dart';
+import 'glow.dart';
 import 'host_theme.dart';
 
 /// A single stop of a [DeliveryPath]: a colored marker with an icon, the
@@ -91,6 +92,9 @@ class LocationWidget extends StatefulWidget {
   /// Whether the connector lines are dashed.
   final bool dashed;
 
+  /// Whether a soft halo in [color] pulses around the marker.
+  final bool glow;
+
   /// The space between the marker and the text.
   final double markerGap;
 
@@ -124,6 +128,7 @@ class LocationWidget extends StatefulWidget {
     this.horizontalExtent = 120,
     this.connectorWidth = 2,
     this.dashed = false,
+    this.glow = false,
     this.markerGap = 12,
     this.stopPadding = 16,
   });
@@ -304,7 +309,7 @@ class _LocationWidgetState extends State<LocationWidget>
             ? Colors.white
             : Colors.black);
 
-    return ExcludeSemantics(
+    final marker = ExcludeSemantics(
       child: Container(
         width: _markerSize,
         height: _markerSize,
@@ -325,6 +330,10 @@ class _LocationWidgetState extends State<LocationWidget>
         ),
       ),
     );
+
+    return widget.glow
+        ? Glow(color: widget.color, shape: widget.markerShape, child: marker)
+        : marker;
   }
 
   Widget _buildTitle() {
