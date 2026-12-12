@@ -48,3 +48,6 @@ example/android/app/release
 
 # Widget Preview related
 .widget_preview/
+
+# Golden test output
+test/failures/
